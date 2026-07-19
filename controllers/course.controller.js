@@ -30,12 +30,13 @@ async function getCourse(req, res) {
     }
     res.status(200).json({
       success: true,
+      message:"Course retrieved successfully.",
       data: course,
     });
   } catch (error) {
     res.status(500).json({
       success: true,
-      error: error.message,
+      message: error.message,
     });
   }
 }
@@ -55,7 +56,7 @@ async function createCourse(req, res) {
       icon,
       color,
     });
-    res.status(200).json({
+    res.status(201).json({
       success: true,
       message: "Course created successfully.",
       courseId: result.insertId,
@@ -63,7 +64,7 @@ async function createCourse(req, res) {
   } catch (error) {
     res.status(500).json({
       success: false,
-      error: error.message,
+      message: error.message,
     });
   }
 }
@@ -102,7 +103,7 @@ async function updateCourse(req, res) {
   } catch (error) {
     res.status(500).json({
       success: false,
-      error: error.message,
+      message: error.message,
     });
   }
 }
@@ -125,7 +126,7 @@ async function deleteCourse(req, res) {
   } catch (error) {
     res.status(500).json({
       success: false,
-      error: error.message,
+      message: error.message,
     });
   }
 }

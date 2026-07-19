@@ -13,7 +13,7 @@ async function getTopics(req, res) {
   } catch (error) {
     res.status(500).json({
       success: false,
-      error: error.message,
+      message: error.message,
     });
   }
 }
@@ -29,12 +29,13 @@ async function getTopic(req, res) {
     }
     res.status(200).json({
       success: true,
+      message: "topic retrieved successfully.",
       data: topic,
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      error: error.message,
+      message: error.message,
     });
   }
 }
@@ -55,7 +56,7 @@ async function createTopic(req, res) {
       code_example,
     });
 
-    res.status(200).json({
+    res.status(201).json({
       success: true,
       message: "Topic Added Successfully",
       topic_id: result.insertId,
@@ -63,7 +64,7 @@ async function createTopic(req, res) {
   } catch (error) {
     res.status(500).json({
       success: false,
-      error: error.message,
+      message: error.message,
     });
   }
 }
@@ -78,51 +79,50 @@ async function updateTopic(req, res) {
         message: "Title and Content required",
       });
     }
-    const result =await TopicsModel.updateTopic(id,{
+    const result = await TopicsModel.updateTopic(id, {
       course_id,
       title,
       content,
       code_example,
     });
-    if(result.affectedRows === 0){
-        return res.status(404).json({
-            success:false,
-            message:"topic not found"
-        });
+    if (result.affectedRows === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "topic not found",
+      });
     }
     res.status(200).json({
-        success:true,
-        message:"Topic Update Successfully",
+      success: true,
+      message: "Topic Update Successfully",
     });
-  }
-   catch (error) {
+  } catch (error) {
     res.status(500).json({
-        success:false,
-        error:error.message
+      success: false,
+      message: error.message,
     });
   }
 }
 // Delete Topic
-async function deleteTopic(req,res) {
-    try {
-        const{id}= req.params;
-        const result = TopicsModel.deleteTopic(id);
-        if(result.affectedRows===0){
-            res.status(404).json({
-                success:false,
-                message:"course not found"
-            });
-        }
-        res.status(200).json({
-            success:true,
-            message:"Topic Deleted Sucessfully"
-        });
-    } catch (error) {
-        res.status(500).json({
-            success:false,
-            erroe:error.message
-        });
+async function deleteTopic(req, res) {
+  try {
+    const { id } = req.params;
+    const result = TopicsModel.deleteTopic(id);
+    if (result.affectedRows === 0) {
+      res.status(404).json({
+        success: false,
+        message: "course not found",
+      });
     }
+    res.status(200).json({
+      success: true,
+      message: "Topic Deleted Sucessfully",
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
 }
 
 module.exports = {
@@ -130,5 +130,5 @@ module.exports = {
   getTopic,
   createTopic,
   updateTopic,
-  deleteTopic
+  deleteTopic,
 };

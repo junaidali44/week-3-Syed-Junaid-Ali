@@ -1,14 +1,16 @@
-const db = require("./db");
+// config file to chcek database connection 
 
-async function testConnection() {
-    try {
-        const [row]=await db.query("SELECT 1 AS status");
-        console.log("Mysql Connection Successfull");
-        console.log(row);
+// const db = require("./db");
+
+// async function testConnection() {
+//     try {
+//         const [row]=await db.query("SELECT 1 AS status");
+//         console.log("Mysql Connection Successfull");
+//         console.log(row);
         
-    } catch (error) {
-        console.error("Connection Failed");
-        console.error(error.message);
-    }
-}
-module.exports = testConnection;
+//     } catch (error) {
+//         console.error("Connection Failed");
+//         console.error(error.message);
+//     }
+// }
+// module.exports = testConnection;

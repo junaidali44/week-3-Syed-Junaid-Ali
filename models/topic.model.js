@@ -2,7 +2,7 @@ const db =require("../configs/db");
 
 // get topics
 async function getAllTopics() {
-    const[rows] = await db.query("SELECT* FROM topics");
+    const[rows] = await db.query("SELECT * FROM topics");
     return rows;
 }
 // get single topic

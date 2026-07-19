@@ -65,7 +65,7 @@ Task-3-Syed-Junaid-Ali
 └── README.md
 ⚙️ Installation
 Clone the repository
-git clone https://github.com/yourusername/Task-3-Syed-Junaid-Ali.git
+git clone https://github.com/junaidali44/Task-3-Syed-Junaid-Ali.git
 Navigate to the project
 cd Task-3-Syed-Junaid-Ali
 Install dependencies
